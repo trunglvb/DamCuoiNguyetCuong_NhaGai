@@ -1,25 +1,8 @@
 import React from "react";
-import {
-	ArrowUpRight,
-	MapPin,
-	Clock3,
-	CarFront,
-	Flower2,
-	Heart,
-	Utensils,
-	Camera,
-} from "lucide-react";
+import { MapPin, Clock3 } from "lucide-react";
 import { couple } from "../content";
 import { wedding } from "../wedding";
 import "./wedding-details.css";
-
-const icons = {
-	car: CarFront,
-	flower: Flower2,
-	heart: Heart,
-	dinner: Utensils,
-	camera: Camera,
-};
 
 function dateParts(value) {
 	if (!value) return null;
@@ -66,10 +49,6 @@ function Family({ side, title }) {
 
 function EventDetails({ event, index }) {
 	const date = dateParts(event.date);
-	const mapUrl =
-		event.mapUrl && /^https?:\/\//i.test(event.mapUrl)
-			? event.mapUrl
-			: null;
 	return (
 		<article
 			className="wedding-event"
@@ -115,26 +94,11 @@ function EventDetails({ event, index }) {
 					{event.address || "Địa chỉ chi tiết sẽ được thông báo sau."}
 				</p>
 			</div>
-			{mapUrl && (
-				<a
-					className="wedding-map-link"
-					href={mapUrl}
-					target="_blank"
-					rel="noreferrer"
-				>
-					Xem đường đi <ArrowUpRight size={16} aria-hidden="true" />
-				</a>
-			)}
 		</article>
 	);
 }
 
-export function WeddingDetails({ onPreview }) {
-	const mainEvent = wedding.events.find(
-		(event) => event.id === "main-wedding",
-	);
-	const mainDate = dateParts(mainEvent?.date);
-	const pendingTimeline = wedding.timeline.some((item) => !item.time);
+export function WeddingDetails() {
 	return (
 		<>
 			<section
@@ -166,7 +130,7 @@ export function WeddingDetails({ onPreview }) {
 						</div>
 						<div className="wedding-announcement">
 							<p className="wedding-small-label">
-								TRÂN TRỌNG BÁO TIN LỄ THÀNH HÔN CỦA
+								TRÂN TRỌNG BÁO TIN TIỆC MỪNG LỄ THÀNH HÔN CỦA
 							</p>
 							<div className="wedding-couple">
 								<div>
@@ -210,119 +174,6 @@ export function WeddingDetails({ onPreview }) {
 							<span aria-hidden="true" />
 						</p>
 					</div>
-				</div>
-			</section>
-
-			<section
-				className="wedding-day"
-				id="wedding-timeline"
-				aria-labelledby="wedding-day-title"
-			>
-				<header className="wedding-section-head">
-					<span className="eyebrow">
-						04 / NHỊP ĐIỆU NGÀY HẠNH PHÚC
-					</span>
-					<h2 id="wedding-day-title">
-						Một ngày, <em>một đời nhớ.</em>
-					</h2>
-					<p>Những khoảnh khắc trong ngày lễ thành hôn.</p>
-				</header>
-				<div className="wedding-day-layout">
-					<div className="wedding-day-portrait">
-						<div className="wedding-arch-frame">
-							<button
-								type="button"
-								className="wedding-arch-photo"
-								onClick={(event) =>
-									onPreview(25, event.currentTarget)
-								}
-								aria-label="Xem ảnh cưới của Nguyễn Nguyệt và Lường Cường"
-							>
-								<img
-									src={`${import.meta.env.BASE_URL}photos/25.jpg`}
-									alt="Nguyễn Nguyệt và Lường Cường bên nhau"
-									loading="lazy"
-								/>
-							</button>
-						</div>
-						<span className="wedding-portrait-note">
-							THE DAY WE SAY “I DO”
-						</span>
-						<p>
-							Có bạn ở đây,
-							<br />
-							<em>niềm vui thêm trọn vẹn.</em>
-						</p>
-						<div className="wedding-main-date">
-							<Flower2
-								size={18}
-								strokeWidth={1.2}
-								aria-hidden="true"
-							/>
-							{mainDate ? (
-								<time dateTime={mainEvent.date}>
-									{mainDate.full}
-								</time>
-							) : (
-								<span>Ngày cưới sẽ cập nhật</span>
-							)}
-						</div>
-					</div>
-					<div className="wedding-schedule">
-						<div className="wedding-schedule-heading">
-							<span className="wedding-small-label">
-								CHƯƠNG TRÌNH NGÀY CƯỚI
-							</span>
-							<span className="wedding-small-label">
-								{mainDate
-									? `${mainDate.day}.${mainDate.month}.${mainDate.year}`
-									: "NGÀY / THÁNG / NĂM"}
-							</span>
-						</div>
-						<ol>
-							{wedding.timeline.map((item, index) => {
-								const Icon = icons[item.icon] || Heart;
-								return (
-									<li key={item.id}>
-										<div className="wedding-schedule-time">
-											<span>{item.time || "— : —"}</span>
-											{!item.time && (
-												<small>Sẽ cập nhật</small>
-											)}
-										</div>
-										<div className="wedding-schedule-marker">
-											<Icon
-												size={23}
-												strokeWidth={1.25}
-												aria-hidden="true"
-											/>
-										</div>
-										<div className="wedding-schedule-copy">
-											<span
-												className="wedding-step-number"
-												aria-hidden="true"
-											>
-												0{index + 1}
-											</span>
-											<h3>{item.title}</h3>
-											<p>{item.note}</p>
-										</div>
-									</li>
-								);
-							})}
-						</ol>
-						{pendingTimeline && (
-							<p className="wedding-schedule-note">
-								Thời gian cụ thể của từng khoảnh khắc sẽ được
-								cập nhật khi lịch cưới được xác nhận.
-							</p>
-						)}
-					</div>
-				</div>
-				<div className="wedding-closing">
-					<Heart size={18} strokeWidth={1} aria-hidden="true" />
-					<p>Chúng mình mong được đón bạn.</p>
-					<span>WITH LOVE, N & C</span>
 				</div>
 			</section>
 		</>

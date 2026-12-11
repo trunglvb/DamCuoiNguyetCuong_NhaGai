@@ -28,17 +28,18 @@ export const wedding = {
 		},
 		{
 			id: "main-wedding",
-			title: "Lễ thành hôn",
+			title: "Tiệc mừng lễ thành hôn",
 			subtitle: "Chung vui cùng chúng mình",
-			date: "2027-01-03",
-			time: "10 giờ 30 phút",
-			lunarDate: "Tức ngày 26 tháng 11 âm lịch",
-			venue: "Tại tư gia nhà trai",
-			address: "TDP Hồng Quang, Phường Ngọc Sơn, Tỉnh Thanh Hóa",
-			mapUrl: null,
+			date: "2027-01-02",
+			time: "16 giờ 00 phút",
+			lunarDate: null,
+			venue: "Tại tư gia nhà gái",
+			address: "Thôn Thành Vinh, Xã Thành Vinh, Tỉnh Thanh Hóa",
+			mapUrl: "https://maps.app.goo.gl/1zfqmuKoC7xSYXPN8",
 		},
 	],
-	// The timeline belongs only to main-wedding. Reorder entries when timings are confirmed.
+	scheduleDate: "2027-01-03",
+	// The timeline belongs only to the wedding-day program. Reorder entries when timings are confirmed.
 	timeline: [
 		{
 			id: "procession",

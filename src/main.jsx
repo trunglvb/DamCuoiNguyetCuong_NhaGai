@@ -432,12 +432,12 @@ function Couple({ onPreview }) {
 									label={person.label}
 								/>
 							</div>
-							<PhotoButton
+							{/* <PhotoButton
 								id={person.detail}
 								onPreview={onPreview}
 								className="portrait-detail"
 								label={`Một khoảnh khắc của ${person.name}`}
-							/>
+							/> */}
 							<span className="vertical-note">
 								A LITTLE PORTRAIT OF LOVE
 							</span>
@@ -772,10 +772,6 @@ function Lightbox({ selected, setSelected, returnFocus }) {
 							<Dialog.Title>
 								{couple.bride} & {couple.groom}
 							</Dialog.Title>
-							<Dialog.Description>
-								Khoảnh khắc {pad((selected ?? 0) + 1)} /{" "}
-								{allPhotos.length}
-							</Dialog.Description>
 						</div>
 						<Dialog.Close asChild>
 							<Button
@@ -821,7 +817,6 @@ function Lightbox({ selected, setSelected, returnFocus }) {
 						</Button>
 					</div>
 					<p className="lightbox-hint">
-						{pad((selected ?? 0) + 1)} — {pad(allPhotos.length)}
 						<span>PHÍM ← → ĐỂ ĐỔI ẢNH · ESC ĐỂ ĐÓNG</span>
 					</p>
 				</Dialog.Content>

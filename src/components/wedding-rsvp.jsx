@@ -126,11 +126,13 @@ export function WeddingRsvp() {
 						một ngày đón tiếp thật chu đáo.
 					</p>
 					<div className="rsvp-event">
-						<span className="rsvp-event-day">03</span>
+						<span className="rsvp-event-day">02</span>
 						<div>
-							<span>THÁNG 01 · 2027</span>
-							<strong>Lễ thành hôn</strong>
-							<small>Tư gia nhà trai · Ngọc Sơn, Thanh Hóa</small>
+							<span>THÁNG 01 · 2027 · 16 GIỜ</span>
+							<strong>Tiệc mừng lễ thành hôn</strong>
+							<small>
+								Tư gia nhà gái · Thành Vinh, Thanh Hóa
+							</small>
 						</div>
 					</div>
 					<div className="rsvp-personal-note">

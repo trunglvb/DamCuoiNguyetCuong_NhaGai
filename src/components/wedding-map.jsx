@@ -4,7 +4,7 @@ import { wedding } from "../wedding";
 import "./wedding-map.css";
 
 export function WeddingMap() {
-	const event = wedding.events.find((item) => item.id === "ceremony");
+	const event = wedding.events.find((item) => item.id === "main-wedding");
 	// Exact place coordinates resolved from the family's new Google Maps share link.
 	const query = "20.2353897,105.5934296";
 	const searchUrl = "https://maps.app.goo.gl/1zfqmuKoC7xSYXPN8";
@@ -67,7 +67,7 @@ export function WeddingMap() {
 					</div>
 					<iframe
 						className="venue-map-embed"
-						title="Google Maps — vị trí tổ chức lễ nạp tài tại nhà gái"
+						title="Google Maps — vị trí tiệc mừng lễ thành hôn tại nhà gái"
 						src={embedUrl}
 						loading="lazy"
 						allowFullScreen
