@@ -1,7 +1,7 @@
 // Wedding details: replace null with confirmed information; no dates or names are assumed.
 // Date format: YYYY-MM-DD. Times and addresses are displayed exactly as entered.
 export const wedding = {
-	location: { coordinates: { lat: 20.2353897, lng: 105.5934296 } },
+	location: { coordinates: { lat: 20.235224, lng: 105.593567 } },
 	families: {
 		groom: {
 			father: "Lường Hữu Lan",
@@ -24,7 +24,7 @@ export const wedding = {
 			lunarDate: "Tức ngày 24 tháng 11 âm lịch",
 			venue: "Tại tư gia nhà gái",
 			address: "Thôn Thành Vinh, Xã Thành Vinh, Tỉnh Thanh Hóa",
-			mapUrl: "https://maps.app.goo.gl/1zfqmuKoC7xSYXPN8",
+			mapUrl: "https://maps.app.goo.gl/zk1iPtbbhxVnKs7p6",
 		},
 		{
 			id: "main-wedding",
@@ -35,7 +35,7 @@ export const wedding = {
 			lunarDate: null,
 			venue: "Tại tư gia nhà gái",
 			address: "Thôn Thành Vinh, Xã Thành Vinh, Tỉnh Thanh Hóa",
-			mapUrl: "https://maps.app.goo.gl/1zfqmuKoC7xSYXPN8",
+			mapUrl: "https://maps.app.goo.gl/zk1iPtbbhxVnKs7p6",
 		},
 	],
 	scheduleDate: "2027-01-03",

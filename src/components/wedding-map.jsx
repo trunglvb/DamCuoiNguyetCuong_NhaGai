@@ -5,9 +5,9 @@ import "./wedding-map.css";
 
 export function WeddingMap() {
 	const event = wedding.events.find((item) => item.id === "main-wedding");
-	// Exact place coordinates resolved from the family's new Google Maps share link.
-	const query = "20.2353897,105.5934296";
-	const searchUrl = "https://maps.app.goo.gl/1zfqmuKoC7xSYXPN8";
+	// Exact place coordinates resolved from the family's latest Google Maps share link.
+	const query = "20.235224,105.593567";
+	const searchUrl = "https://maps.app.goo.gl/zk1iPtbbhxVnKs7p6";
 	const embedUrl = `https://www.google.com/maps?${new URLSearchParams({ q: query, output: "embed", hl: "vi", z: "17" })}`;
 	const date = new Date(`${event.date}T12:00:00`);
 	return (
