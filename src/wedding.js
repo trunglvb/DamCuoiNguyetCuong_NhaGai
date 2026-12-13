@@ -37,6 +37,17 @@ export const wedding = {
 			address: "Thôn Thành Vinh, Xã Thành Vinh, Tỉnh Thanh Hóa",
 			mapUrl: "https://maps.app.goo.gl/zk1iPtbbhxVnKs7p6",
 		},
+		{
+			id: "wedding-ceremony",
+			title: "Lễ thành hôn",
+			subtitle: "Khoảnh khắc chúng mình bắt đầu",
+			date: "2027-01-03",
+			time: "10 giờ 30 phút",
+			lunarDate: null,
+			venue: "Tại tư gia nhà trai",
+			address: "TDP Hồng Quang, Phường Ngọc Sơn, Tỉnh Thanh Hóa",
+			mapUrl: "https://maps.app.goo.gl/H5A1EGPGxgzvfHsB7",
+		},
 	],
 	scheduleDate: "2027-01-03",
 	// The timeline belongs only to the wedding-day program. Reorder entries when timings are confirmed.

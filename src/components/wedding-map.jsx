@@ -1,15 +1,39 @@
-import React from "react";
+import React, { useState } from "react";
 import { ArrowUpRight, MapPin, Heart } from "lucide-react";
 import { wedding } from "../wedding";
 import "./wedding-map.css";
 
 export function WeddingMap() {
-	const event = wedding.events.find((item) => item.id === "main-wedding");
-	// Exact place coordinates resolved from the family's latest Google Maps share link.
-	const query = "20.235224,105.593567";
-	const searchUrl = "https://maps.app.goo.gl/zk1iPtbbhxVnKs7p6";
-	const embedUrl = `https://www.google.com/maps?${new URLSearchParams({ q: query, output: "embed", hl: "vi", z: "17" })}`;
-	const date = new Date(`${event.date}T12:00:00`);
+	const brideEvent = wedding.events.find(
+		(item) => item.id === "main-wedding",
+	);
+	const groomEvent = wedding.events.find(
+		(item) => item.id === "wedding-ceremony",
+	);
+	const locations = {
+		bride: {
+			label: "NHÀ GÁI",
+			title: "Tư gia nhà gái",
+			address: brideEvent.address,
+			mapHeading: "THÀNH VINH",
+			query: "20.235224,105.593567",
+			searchUrl: "https://maps.app.goo.gl/zk1iPtbbhxVnKs7p6",
+			event: brideEvent,
+		},
+		groom: {
+			label: "NHÀ TRAI",
+			title: "Tư gia nhà trai",
+			address: groomEvent.address,
+			mapHeading: "HỒNG QUANG",
+			query: "19.5548274,105.7976362",
+			searchUrl: "https://maps.app.goo.gl/H5A1EGPGxgzvfHsB7",
+			event: groomEvent,
+		},
+	};
+	const [side, setSide] = useState("bride");
+	const location = locations[side];
+	const embedUrl = `https://www.google.com/maps?${new URLSearchParams({ q: location.query, output: "embed", hl: "vi", z: "17" })}`;
+	const date = new Date(`${location.event.date}T12:00:00`);
 	return (
 		<section
 			className="venue-section"
@@ -37,7 +61,9 @@ export function WeddingMap() {
 								/>
 							</span>
 							<span className="wedding-small-label">
-								{event.title.toLocaleUpperCase("vi-VN")}
+								{location.event.title.toLocaleUpperCase(
+									"vi-VN",
+								)}
 							</span>
 						</div>
 						<span className="venue-stamp" aria-hidden="true">
@@ -46,11 +72,29 @@ export function WeddingMap() {
 						</span>
 					</div>
 					<h3>
-						Tư gia <em>nhà gái.</em>
+						Tư gia{" "}
+						<em>{side === "bride" ? "nhà gái." : "nhà trai."}</em>
 					</h3>
-					<address>{event.address}</address>
+					<address>{location.address}</address>
+					<div
+						className="venue-location-tabs"
+						role="group"
+						aria-label="Chọn địa điểm hai gia đình"
+					>
+						{Object.entries(locations).map(([key, item]) => (
+							<button
+								key={key}
+								type="button"
+								className={side === key ? "active" : ""}
+								aria-pressed={side === key}
+								onClick={() => setSide(key)}
+							>
+								{item.label}
+							</button>
+						))}
+					</div>
 					<div className="venue-date-line">
-						<time dateTime={event.date}>
+						<time dateTime={location.event.date}>
 							{new Intl.DateTimeFormat("vi-VN", {
 								weekday: "long",
 								day: "2-digit",
@@ -62,12 +106,14 @@ export function WeddingMap() {
 				</div>
 				<div className="venue-map-panel">
 					<div className="venue-map-heading">
-						<span className="wedding-small-label">THÀNH VINH</span>
+						<span className="wedding-small-label">
+							{location.mapHeading}
+						</span>
 						<span>Thanh Hóa, Việt Nam</span>
 					</div>
 					<iframe
 						className="venue-map-embed"
-						title="Google Maps — vị trí tiệc mừng lễ thành hôn tại nhà gái"
+						title={`Google Maps — vị trí ${location.title}`}
 						src={embedUrl}
 						loading="lazy"
 						allowFullScreen
@@ -75,7 +121,7 @@ export function WeddingMap() {
 					/>
 					<a
 						className="venue-open-map"
-						href={searchUrl}
+						href={location.searchUrl}
 						target="_blank"
 						rel="noopener noreferrer"
 					>
