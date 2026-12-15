@@ -2,7 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Heart, Mail } from "lucide-react";
 import "./wedding-rsvp.css";
 
-const RSVP_ENDPOINT = import.meta.env.VITE_API_RSVP_ENDPOINT_KEY;
+const RSVP_ENDPOINT =
+	import.meta.env.VITE_API_RSVP_ENDPOINT_KEY ||
+	"https://script.google.com/macros/s/AKfycbwAVjGVfab2_1x_PynbsrZiiY2d9zZIrjPiKZk3FHddcsyNYPGucTHEkZxgc9CXPc0EtA/exec";
 const initial = { name: "", phone: "", attendance: "", note: "" };
 
 export function WeddingRsvp() {
@@ -59,37 +61,16 @@ export function WeddingRsvp() {
 						: "Không tham dự",
 				Message: message,
 			});
-			const response = await fetch(RSVP_ENDPOINT, {
+			await fetch(RSVP_ENDPOINT, {
 				method: "POST",
+				mode: "no-cors",
+				redirect: "follow",
 				headers: {
-					"Content-Type": "application/x-www-form-urlencoded",
+					"Content-Type":
+						"application/x-www-form-urlencoded;charset=UTF-8",
 				},
 				body: body.toString(),
 			});
-			const text = await response.text();
-			if (!response.ok) throw new Error("HTTP error");
-			// Apps Script may return JSON or a plain-text acknowledgement.
-			let result;
-			try {
-				result = JSON.parse(text);
-			} catch {
-				/* Plain text is supported. */
-			}
-			if (
-				!text.trim() ||
-				/<!doctype html|<html[\s>]/i.test(text) ||
-				/^(error|exception|lỗi)\b/i.test(text.trim()) ||
-				result?.error ||
-				result?.success === false ||
-				["error", "failed", "failure"].includes(
-					String(result?.status ?? result?.result).toLowerCase(),
-				)
-			) {
-				throw new Error(
-					result?.message ||
-						"Google Apps Script đang báo lỗi. Vui lòng kiểm tra script và bảng tính nhận dữ liệu.",
-				);
-			}
 			setState("success");
 		} catch (error) {
 			setState("error");
